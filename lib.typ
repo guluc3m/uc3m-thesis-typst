@@ -942,12 +942,15 @@
       if body == auto { it.body() } else { body }
 
       // fill
-      sym.space.nobreak
+      sym.space
       box(width: 1fr, if fill { it.fill } else {})
-      sym.space.en
+      sym.space
 
       // page
-      if page { it.page() }
+      if page {
+        sym.wj // word joiner: keep page number attached
+        it.page()
+      }
     }
 
     let justified-wrapper = if not justified { block } else { x => { x } }
