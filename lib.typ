@@ -457,39 +457,28 @@
         set par(leading: 0pt, justify: false)
         pagebreak()
         context {
-          if in-body.get() {
-            v(160pt)
-            place(
-              // place heading number prominently at the upper right corner
-              top + right,
-              dx: 9pt, // slight adjustment for optimal alignment with right margin
-              text(
-                counter(heading).display(),
-                top-edge: "bounds",
-                size: 160pt,
-                weight: 900,
-                accent-color.lighten(70%),
-              ),
-            )
+          v(160pt)
+          place(
+            // place heading number prominently at the upper right corner
+            top + right,
+            dx: 9pt, // slight adjustment for optimal alignment with right margin
             text(
-              // heading text on separate line
-              it.body,
-              size: 40pt,
-              fill: accent-color,
-              weight: "bold",
-              top-edge: 0.75em,
-              bottom-edge: -0.25em,
-            )
-          } else {
-            // appendix
-            v(32pt)
-            text(
-              size: 32pt,
-              fill: accent-color,
-              weight: "bold",
-              counter(heading).display() + h(0.5em) + it.body,
-            )
-          }
+              counter(heading).display(),
+              top-edge: "bounds",
+              size: 160pt,
+              weight: 900,
+              accent-color.lighten(70%),
+            ),
+          )
+          text(
+            // heading text on separate line
+            it.body,
+            size: 40pt,
+            fill: accent-color,
+            weight: "bold",
+            top-edge: 0.75em,
+            bottom-edge: -0.25em,
+          )
         }
       } else if style == "fancy" {
         box(
@@ -1193,7 +1182,7 @@
     supplement: locale.APPENDIX.at(language),
     // show just appendixes titles in outline
     outlined: true,
-    numbering: "A.",
+    numbering: if style == "clean" { "A" } else { "A." },
   )
 
   counter(heading).update(0)
