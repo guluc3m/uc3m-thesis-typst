@@ -58,7 +58,9 @@
 
   /* USAGE */
 
-  [*#locale.AI-USAGE.affirmation.at(language)*]
+  block[
+    *#locale.AI-USAGE.affirmation.at(language)*
+  ]
 
   table(
     fill: (x, y) => if x != int(usage) { gray },
